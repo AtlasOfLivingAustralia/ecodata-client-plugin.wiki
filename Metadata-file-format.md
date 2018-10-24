@@ -14,3 +14,74 @@ All models must have the structure as illustrated below:
 * The dataModel element must be an array of objects, each describing a single data item that will be captured by the form.
 * The viewModel element must be an array of objects, each describing how some data will be presented on the generated form. 
 
+## Data types
+
+Each object in the dataModel element above should have the following structure:
+```
+{
+    "dataType": <data type>
+    "name": <string>
+    "constraints": <array or computed expression>
+    "computed": <computed expression object>
+    "validate": <list of validation strings>
+}
+```
+
+### Supported data types
+* text 
+* stringList
+* number
+* date
+* time
+* set
+* list
+* species
+* image
+* boolean
+* document
+* feature
+* geoMap
+* photoPoints
+
+## View types
+Each object in the viewModel element above should have the following structure:
+An element can be a display element or a view of an item in the dataModel.
+```
+{
+    "type":<view type>
+    "source":<reference to the name field in a dataType definition or a literal string>
+    "items":<array of nested view items or literals>
+}
+```
+
+### Supported view types
+* literal (n/a)
+* row
+* col
+* section
+* repeat (list)
+* table (list)
+* text (text)
+* textarea (text)
+* readOnlyText (text) 
+* selectOne (text)
+* selectManyCombo (text)
+* select2 (text)
+* link (text)
+* selectMany (stringList)
+* select2Many (stringList)
+* selectManyCombo (stringList)
+* number (number)
+* currency (number)
+* wordCloud (set)
+* image (image)
+* imageDialog (image)
+* embeddedImage (image)
+* document (document)
+* autocomplete (species)
+* speciesSelect (species)
+* speciesSearchWithImagePreview (species)
+* date (date)
+* time (date)
+* geoMap (geoMap)
+* feature (feature)
