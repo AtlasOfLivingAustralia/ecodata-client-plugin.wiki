@@ -12,7 +12,7 @@ The data for pre-population can be obtained from the page context or by making a
 
 ```js
 {
-    "source:{},
+    "source":{},
     "mapping":[],
     "merge":false
 }
