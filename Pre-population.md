@@ -18,7 +18,7 @@ Each element of the pre-populate array specifies how to obtain the data to pre-p
     "merge":false
 }
 ```
-Attribute|Description
+Attribute | Description
 source | The data for pre-population can be obtained from the page context or by making an HTTP/S call, and is specified by the "source" attribute.
 mapping | The mapping between the pre-pop data and the data model is specified by the mapping attribute.
 The merge attribute describes whether to attempt to merge pre-pop data with data that already exists in the form.  
