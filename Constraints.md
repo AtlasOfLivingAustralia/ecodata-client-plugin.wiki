@@ -2,7 +2,8 @@ Data model items with type "text" or "stringList" can include a constraints attr
 
 The value passed to the constraints can take a few forms.
 1) An array of values.  e.g. ["1", "2", "3"]
-2) An array of name/value pairs.  e.g ```javascript 
+2) An array of name/value pairs:
+```javascript 
 [{"id":"1", text:"Item 1"}, {"id":"2", "text":"Item 2"}]
 ```
 3) An object with an attribute named "type".  Valid values for the "type" attribute are "computed" and "pre-populated".
