@@ -57,8 +57,8 @@ An element can be a display element or a view of an item in the dataModel.
 ```
 
 ## Supported view types
-* [[literal|literal]]
-* row
+* [literal](#literal)
+* [row](#row)
 * col
 * section
 * repeat (list)
