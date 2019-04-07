@@ -14,7 +14,7 @@ All models must have the structure as illustrated below:
 * The dataModel element must be an array of objects, each describing a single data item that will be captured by the form.
 * The viewModel element must be an array of objects, each describing how some data will be presented on the generated form. 
 
-## Data types
+# Data types
 
 Each object in the dataModel element above should have the following structure:
 ```
@@ -27,7 +27,7 @@ Each object in the dataModel element above should have the following structure:
 }
 ```
 
-### Supported data types
+## Supported data types
 * text 
 * stringList
 * number
@@ -43,18 +43,20 @@ Each object in the dataModel element above should have the following structure:
 * geoMap
 * photoPoints
 
-## View types
+# View types
 Each object in the viewModel element above should have the following structure:
 An element can be a display element or a view of an item in the dataModel.
 ```
 {
-    "type":<view type>
+    "type":<view type. On of the supported view types described below>
     "source":<reference to the name field in a dataType definition or a literal string>
     "items":<array of nested view items or literals>
+    "title":<Label displayed for the element>
+    "boxed":<boolean. If true will display this element within a box> 
 }
 ```
 
-### Supported view types
+## Supported view types
 * literal (n/a)
 * row
 * col
@@ -85,3 +87,15 @@ An element can be a display element or a view of an item in the dataModel.
 * time (date)
 * geoMap (geoMap)
 * feature (feature)
+
+### literal
+#### Purpose
+Display text in source element, including html verbatim
+#### Supported model types
+None. This view type does not use any backing data type.
+
+### row
+#### Purpose
+Formats 
+#### Supported model types
+None. This view type does not use any backing data type.
