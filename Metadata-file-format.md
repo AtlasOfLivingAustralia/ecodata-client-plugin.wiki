@@ -57,7 +57,7 @@ An element can be a display element or a view of an item in the dataModel.
 ```
 
 ## Supported view types
-* literal (n/a)
+* [[literal|literal]]
 * row
 * col
 * section
@@ -93,9 +93,30 @@ An element can be a display element or a view of an item in the dataModel.
 Display text in source element, including html verbatim
 #### Supported model types
 None. This view type does not use any backing data type.
+#### Example
+```
+{
+              "source": "<a href='https://www.ala.org.au/faq/species-identification/' target='_blank'>Species identification FAQ</a>",
+              "type": "literal"
+            }
+```
 
 ### row
 #### Purpose
-Formats 
+Contained `items` for this type will be displayed in a separate row.
 #### Supported model types
 None. This view type does not use any backing data type.
+#### Example
+```
+        {
+          "computed": null,
+          "type": "row",
+          "items": [
+            {
+              "source": "<a href='https://www.ala.org.au/faq/species-identification/' target='_blank'>Species identification FAQ</a>",
+              "type": "literal"
+            }
+          ]
+        }
+```
+
