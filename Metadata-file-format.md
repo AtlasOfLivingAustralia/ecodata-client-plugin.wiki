@@ -59,8 +59,9 @@ An element can be a display element or a view of an item in the dataModel.
 ## Supported view types
 * [literal](#literal)
 * [row](#row)
-* col
-* section
+* [col](#col)
+* template
+* [section](section)
 * repeat (list)
 * table (list)
 * text (text)
@@ -88,6 +89,7 @@ An element can be a display element or a view of an item in the dataModel.
 * geoMap (geoMap)
 * feature (feature)
 
+
 ### literal
 #### Purpose
 Display text in source element, including html verbatim
@@ -104,9 +106,102 @@ None. This view type does not use any backing data type.
 ### row
 #### Purpose
 Contained `items` for this type will be displayed in a separate row.
+It corresponds with Bootstrap `row-fluid` element.
 #### Supported model types
 None. This view type does not use any backing data type.
 #### Example
+```
+        {
+          "computed": null,
+          "type": "row",
+          "items": [
+            {
+              "source": "<a href='https://www.ala.org.au/faq/species-identification/' target='_blank'>Species identification FAQ</a>",
+              "type": "literal"
+            }
+          ]
+        }
+```
+
+### col
+#### Purpose
+Contained `items` for this type will be displayed in a separate column.
+To achieve its intended purpose, a col type should be nested within a row type.
+It corresponds with Bootstrap `span-n` element. The actual value for n will be calculated by the parent row divided by the number of siblings (`items`) for this col.
+
+
+
+#### Supported model types
+None. This view type does not use any backing data type.
+#### Example
+{
+  "type": "row",
+  "items": [{
+    "type": "col",
+    "items": [{
+      "type": "row",
+      "items": [{
+        "type": "col",
+        "items": [{
+          "preLabel": "Recorded by",
+          "source": "recordedBy",
+          "type": "text"
+        }]
+      }]
+    }, {
+      "type": "row",
+      "items": [{
+        "type": "col",
+        "items": [{
+          "preLabel": "Date",
+          "source": "surveyDate",
+          "type": "date"
+        }]
+      }]
+    }, {
+      "type": "row",
+      "items": [{
+        "type": "col",
+        "items": [{
+          "preLabel": "Time",
+          "source": "surveyStartTime",
+          "type": "time"
+        }]
+      }]
+    }, {
+      "type": "row",
+      "items": [{
+        "type": "col",
+        "items": [{
+          "preLabel": "Individuals",
+          "source": "individualCount",
+          "type": "number"
+        }]
+      }]
+    }]
+  }, {
+    "type": "col",
+    "items": [{
+      "preLabel": "Notes",
+      "source": "notes",
+      "type": "textarea",
+      "rows": 5
+    }]
+  }]
+}```
+
+### section
+#### Purpose
+Contained `items` for this type will be displayed within a box.
+
+The purpose of this type is to facilitate grouping different elements of the form into "visual" groups or sections.
+
+Depending on whether `boxed` parameter is available and set to true it will change the CSS styles for the generated HTML output.
+
+#### Supported model types
+None. This view type does not use any backing data type.
+#### Example
+
 ```
         {
           "computed": null,
