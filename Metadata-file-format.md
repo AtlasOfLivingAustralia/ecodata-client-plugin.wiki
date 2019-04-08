@@ -1,6 +1,16 @@
 The ecodata-client-plugin renders forms based on instructions contained in a JSON file.
 See [examples](https://github.com/AtlasOfLivingAustralia/ecodata-client-plugin/tree/master/grails-app/conf/example_models) for some examples.
 
+The forms follow the MVC design patterns where the Model is represented by the `dataModel` section of the form (see below), the View is handled by the `viewModel` and the Controller is managed by code in the plugin that sources configuration and plugs the form engine with back end data.
+
+A form can operate in mostly two modes : Edit and Read Only.
+
+In edit mode a form will display input controls for entering data such as text areas or combo boxes. This mode will be used when filling in the data for a new record or editing an existing one.
+
+Read only mode is used to display saved records, data entered in a textbox in edit mode will be displayed as a label (HTML text) or a combo box will be displayed in read only mode.
+
+A slight variation of the read only mode is printmode where the form is rendered in a suitable format for printing. 
+
 All models must have the structure as illustrated below:
 ```
 {
@@ -45,7 +55,7 @@ Each object in the dataModel element above should have the following structure:
 
 # View types
 Each object in the viewModel element above should have the following structure:
-An element can be a display element or a view of an item in the dataModel.
+
 ```
 {
     "type":<view type. On of the supported view types described below>
@@ -56,14 +66,17 @@ An element can be a display element or a view of an item in the dataModel.
 }
 ```
 
+An element can be a display element or a view of an item in the dataModel. 
+Display elements are used to layout the form and group elements in a more readable fashion or like the literal element it can be used to display fixed text. 
+
 ## Supported view types
 * [literal](#literal)
 * [row](#row)
 * [col](#col)
 * template
 * [section](#section)
-* [repeat](#repeat) (list)
-* table (list)
+* [repeat](#repeat)
+* [table](#table)
 * text (text)
 * textarea (text)
 * readOnlyText (text) 
@@ -264,6 +277,65 @@ The HTML output for the above example will look like this below:
 ### repeat
 #### Purpose
 `repeat` is used to display a data `list` of elements and when in edit mode it provides controls to add and remove elements.
+#### Parameters
+##### userAddedRows
+Boolean that controls whether elements can be added/removed to backing data `list`
+##### removeRowText
+Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
+Default value  _Remove Section_
+##### addRowText
+Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
+Default value  _Add_
+  
+#### Supported model types
+list
+#### Example
+```
+    {
+      "source": "outcomes",
+      "items": [
+        {
+          "items": [
+            {
+              "items": [
+                {
+                  "source": "outcome",
+                  "preLabel": {
+                    "computed": "\\'Outcome \\' || (index + 1)"
+                  },
+                  "type": "text",
+                  "readonly": true
+                },
+                {
+                  "source": "status",
+                  "preLabel": "Status of outcome",
+                  "type": "selectOne"
+                },
+                {
+                  "source": "outcomeNotAchievedReason",
+                  "preLabel": "If the outcome was not achieved, what are the reasons?",
+                  "type": "textarea"
+                },
+                {
+                  "source": "outcomeResult",
+                  "preLabel": "Describe the state of change detected between the baseline established at the commencement and follow-up monitoring",
+                  "type": "textarea"
+                }
+              ],
+              "type": "col"
+            }
+          ],
+          "class": "output-section",
+          "type": "row"
+        }
+      ],
+      "type":"repeat"
+    }
+```
+
+### table
+#### Purpose
+`table` is used to display a data `list` of elements and when in edit mode it provides controls to add and remove elements.
 #### Parameters
 ##### userAddedRows
 Boolean that controls whether elements can be added/removed to backing data `list`
