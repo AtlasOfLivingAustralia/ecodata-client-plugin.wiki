@@ -188,7 +188,8 @@ None. This view type does not use any backing data type.
       "rows": 5
     }]
   }]
-}```
+}
+```
 
 ### section
 #### Purpose
@@ -202,16 +203,59 @@ Depending on whether `boxed` parameter is available and set to true it will chan
 None. This view type does not use any backing data type.
 #### Example
 
+**Example 1**
+
 ```
-        {
-          "computed": null,
-          "type": "row",
-          "items": [
-            {
-              "source": "<a href='https://www.ala.org.au/faq/species-identification/' target='_blank'>Species identification FAQ</a>",
-              "type": "literal"
-            }
-          ]
-        }
+    {
+      "boxed": true,
+      "title": "Location",
+      "type": "section",
+      "items": [{
+        "computed": null,
+        "type": "row",
+        "items": [{
+          "orientation": "horizontal",
+          "source": "location",
+          "type": "geoMap",
+        }]
+      }]
+    }
+```
+In Example 1, given that boxed is true the form generated will have a containing div element with CSS style `boxed-heading` the title will be contained in the attribute data-content that can be used by the style to output the style as it suits.
+
+The HTML output for the above example will look like this below:
+
+```
+<div class="boxed-heading" data-content="Location">
+...
+</div>
 ```
 
+**Example 2**
+
+```
+    {
+      "boxed": false,
+      "title": "Location",
+      "type": "section",
+      "items": [{
+        "computed": null,
+        "type": "row",
+        "items": [{
+          "orientation": "horizontal",
+          "source": "location",
+          "type": "geoMap",
+        }]
+      }]
+    }
+```
+In Example 2, given that boxed is false the form generated will have a containing div element with CSS style `row-fluid output-section` the title will be prepended in an HTML `h4` element. As with the previous example the CSS styles can be customised to suit your needs.
+
+The HTML output for the above example will look like this below:
+
+```
+<h4>Location</h4>
+<div class="row-fluid output-section">
+...
+</div>
+```
