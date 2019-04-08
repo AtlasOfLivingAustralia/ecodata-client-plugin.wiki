@@ -61,8 +61,8 @@ An element can be a display element or a view of an item in the dataModel.
 * [row](#row)
 * [col](#col)
 * template
-* [section](section)
-* repeat (list)
+* [section](#section)
+* [repeat](#repeat) (list)
 * table (list)
 * text (text)
 * textarea (text)
@@ -259,4 +259,63 @@ The HTML output for the above example will look like this below:
 <div class="row-fluid output-section">
 ...
 </div>
+```
+
+### repeat
+#### Purpose
+`repeat` is used to display a data `list` of elements and when in edit mode it provides controls to add and remove elements.
+#### Parameters
+##### userAddedRows
+Boolean that controls whether elements can be added/removed to backing data `list`
+##### removeRowText
+Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
+Default value  _Remove Section_
+##### addRowText
+Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
+Default value  _Add_
+  
+#### Supported model types
+list
+#### Example
+```
+    {
+      "source": "outcomes",
+      "items": [
+        {
+          "items": [
+            {
+              "items": [
+                {
+                  "source": "outcome",
+                  "preLabel": {
+                    "computed": "\\'Outcome \\' || (index + 1)"
+                  },
+                  "type": "text",
+                  "readonly": true
+                },
+                {
+                  "source": "status",
+                  "preLabel": "Status of outcome",
+                  "type": "selectOne"
+                },
+                {
+                  "source": "outcomeNotAchievedReason",
+                  "preLabel": "If the outcome was not achieved, what are the reasons?",
+                  "type": "textarea"
+                },
+                {
+                  "source": "outcomeResult",
+                  "preLabel": "Describe the state of change detected between the baseline established at the commencement and follow-up monitoring",
+                  "type": "textarea"
+                }
+              ],
+              "type": "col"
+            }
+          ],
+          "class": "output-section",
+          "type": "row"
+        }
+      ],
+      "type":"repeat"
+    }
 ```
