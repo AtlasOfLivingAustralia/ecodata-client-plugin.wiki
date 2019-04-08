@@ -134,6 +134,7 @@ It corresponds with Bootstrap `span-n` element. The actual value for n will be c
 #### Supported model types
 None. This view type does not use any backing data type.
 #### Example
+```
 {
   "type": "row",
   "items": [{
