@@ -279,7 +279,7 @@ The HTML output for the above example will look like this below:
 `repeat` is used to display a data `list` of elements and when in edit mode it provides controls to add and remove elements.
 #### Parameters
 ##### userAddedRows
-Boolean that controls whether elements can be added/removed to backing data `list`
+Boolean that controls whether elements can be added/removed to its data model `list`
 ##### removeRowText
 Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
 Default value  _Remove Section_
@@ -335,59 +335,37 @@ list
 
 ### table
 #### Purpose
-`table` is used to display a data `list` of elements and when in edit mode it provides controls to add and remove elements.
+`table` is used to display a data `list` of elements. The display of elements is done in tabular fashion with the ability to add headers, usually to display column names and a footer, commonly used for summary data.
 #### Parameters
-##### userAddedRows
-Boolean that controls whether elements can be added/removed to backing data `list`
-##### removeRowText
-Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
-Default value  _Remove Section_
-##### addRowText
-Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
-Default value  _Add_
-  
+##### columns
+It's an array of nested view elements.
+The elements refer to attributes of nested elements of the backing domain model `list` referred by `source`
+##### footer
+The only element of `footer` is the element array `rows`  
 #### Supported model types
 list
 #### Example
 ```
-    {
-      "source": "outcomes",
-      "items": [
-        {
-          "items": [
-            {
-              "items": [
-                {
-                  "source": "outcome",
-                  "preLabel": {
-                    "computed": "\\'Outcome \\' || (index + 1)"
-                  },
-                  "type": "text",
-                  "readonly": true
-                },
-                {
-                  "source": "status",
-                  "preLabel": "Status of outcome",
-                  "type": "selectOne"
-                },
-                {
-                  "source": "outcomeNotAchievedReason",
-                  "preLabel": "If the outcome was not achieved, what are the reasons?",
-                  "type": "textarea"
-                },
-                {
-                  "source": "outcomeResult",
-                  "preLabel": "Describe the state of change detected between the baseline established at the commencement and follow-up monitoring",
-                  "type": "textarea"
-                }
-              ],
-              "type": "col"
-            }
-          ],
-          "class": "output-section",
-          "type": "row"
-        }
-      ],
-      "type":"repeat"
-    }
+{
+  "footer": {
+    "rows": [{
+      "columns": [{
+        "source": "No. of listed tree species:",
+        "type": "literal"
+      }, {
+        "computed": "{\"operation\":\"count\",\"dependents\":{\"source\":\"speciesNameTree\",\"fromList\":\"treeSpeciesRichness\"}}",
+        "noEdit": "true",
+        "source": "numTreeSpecies",
+        "type": "number"
+      }]
+    }]
+  },
+  "columns": [{
+    "source": "speciesNameTree",
+    "title": "Native tree species names",
+    "type": "autocomplete"
+  }],
+  "source": "treeSpeciesRichness",
+  "type": "table"
+}
 ```
