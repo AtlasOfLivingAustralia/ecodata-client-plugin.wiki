@@ -339,11 +339,22 @@ list
 #### Parameters
 ##### columns
 It's an array of nested view elements.
-The elements refer to attributes of nested elements of the backing domain model `list` referred by `source`
+The elements refer to nested elements of the `source` domain model.
+
 ##### footer
 The only element of `footer` is the element array `rows`  
+##### printRows
+Integer. Number of rows to print when printing a blank form.
+##### editableRows
+Boolean. Enable buttons to edit or delete rows. If the form itself is in read only mode this parameter has no effect.
 #### Supported model types
 list
+#### Attributes
+##### allowRowDelete
+Add controls to delete rows.
+(TBC Document form attributes).
+
+
 #### Example
 ```
 {
