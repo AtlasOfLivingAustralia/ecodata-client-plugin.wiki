@@ -346,14 +346,16 @@ The only element of `footer` is the element array `rows`
 ##### printRows
 Integer. Number of rows to print when printing a blank form.
 ##### editableRows
-Boolean. Enable buttons to edit or delete rows. If the form itself is in read only mode this parameter has no effect.
+Boolean. Enable buttons to edit or delete rows. 
+
+If the form itself is in read only mode this parameter has no effect.
+##### allowRowDelete
+Add controls to delete rows. 
+
+If the form itself is in read only mode this parameter has no effect.
+
 #### Supported model types
 list
-#### Attributes
-##### allowRowDelete
-Add controls to delete rows.
-(TBC Document form attributes).
-
 
 #### Example
 ```
