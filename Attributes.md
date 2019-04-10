@@ -7,12 +7,12 @@ There are a few attributes that are very specific to certain view or model types
 # Global Attributes
 * [printable](#printable)
 * [edit](#edit)
-* [col](#col)
+* [model](#model)
 
 ## printable
 ## Data type
 Hybrid, it can be a boolean or String. 
-String values '' or 'pdf'
+Valid String values are '' or 'pdf'
 ### Purpose
 Signals that a form and all of contained view types will be displayed in a format suitable for printing.
 If printable value is 'pdf' content will be displayed as in read-only mode with the exception that autocomplete types will be displayed as text with no help icon/
@@ -30,4 +30,9 @@ boolean
 Display a form in either edit mode if the value for this attribute is true using text fields for text typer for example, input controls ase enabled or read only if attribute is false, text values are displayed as labels, select boxes are not editable. 
 
 This attribute has no effect if [printable](#printable) is not false.
-   
+
+## model
+## Data type
+String
+### Purpose
+This is the actual JSON definition for the form      
