@@ -335,20 +335,29 @@ list
 
 ### table
 #### Purpose
-`table` is used to display a data `list` of elements. The display of elements is done in tabular fashion with the ability to add headers, usually to display column names and a footer, commonly used for summary data.
+`table` is used to display a data `list` of elements in a tabular fashion. Each element of `source` `list` will be displayed in a separate row. what columns get displayed are specified by the `columns` section. A table can optionally have additional rows that are computed, that is given by the `rows` parameter and finally a table can also have a `footer`.
+
 #### Parameters
 ##### columns
-It's an array of nested view elements.
-The elements refer to nested elements of the `source` domain model.
+This parameter will drive 2 aspects of the table:
+
+1. The headings of the columns
+2. The actual contents for each column in a row.
+
+
+It's an array of nested view model elements. 
+
+The elements 
+The elements `source` refer to nested elements of the `source` domain model.
+
 
 ##### footer
 The only element of `footer` is the element array `rows`  
 ##### printRows
 Integer. Number of rows to print when printing a blank form.
 ##### editableRows
-Boolean. Enable buttons to edit or delete rows. 
+Boolean. Enable buttons to edit rows. 
 
-If the form itself is in read only mode this parameter has no effect.
 ##### allowRowDelete
 Add controls to delete rows. 
 
