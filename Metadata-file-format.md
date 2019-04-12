@@ -364,7 +364,13 @@ For each element of columns array the following will be used to display a header
 * The tooltip text for the help is sourced from the `description` property for the `source` dataType.
 
 ###### Contents for each column
-The columns for each row will be displayed 
+The columns for each row will be displayed as per the standard format used for each view type.
+
+It is worth nothing that data layout types can't be used as a column element.
+
+##### rows
+This element is used to add summary information at the end of the table.
+It is advisable to use footer instead. (TBC)
 
 ##### footer
 The only element of `footer` is the element array `rows`  
