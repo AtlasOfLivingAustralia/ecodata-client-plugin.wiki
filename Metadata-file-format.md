@@ -66,8 +66,16 @@ Each object in the viewModel element above should have the following structure:
 }
 ```
 
+## View types categories
 An element can be a display element or a view of an item in the dataModel. 
-Display elements are used to layout the form and group elements in a more readable fashion or like the literal element it can be used to display fixed text. 
+
+Layout elements are used to format or layout the form and group elements in a more readable fashion. 
+
+The layout elements are `row`, `col`, `template`, `section`, `repeat`, `table` and `grid`
+
+The literal type element can be used to display fixed text or HTML and is not tied to a source data type.
+
+Any other element type is used to render a data type. 
 
 ## Supported view types
 * [literal](#literal)
@@ -335,21 +343,28 @@ list
 
 ### table
 #### Purpose
-`table` is used to display a data `list` of elements in a tabular fashion. Each element of `source` `list` will be displayed in a separate row. what columns get displayed are specified by the `columns` section. A table can optionally have additional rows that are computed, that is given by the `rows` parameter and finally a table can also have a `footer`.
+`table` is used to display a data `list` of elements in a tabular fashion. Each element of `source` `list` will be displayed in a separate row. What columns get displayed are specified by the `columns` section. A table can optionally display additional rows, that are computed, by using the `rows` parameter. 
+
+Finally a table can display a `footer`.
 
 #### Parameters
 ##### columns
-This parameter will drive 2 aspects of the table:
-
-1. The headings of the columns
-2. The actual contents for each column in a row.
-
-
 It's an array of nested view model elements. 
 
-The elements 
-The elements `source` refer to nested elements of the `source` domain model.
+The elements `source` refer to nested elements of the `source` domain model for the `table`.
 
+The `columns` parameter will drive 2 aspects of the table:
+1. Table Headers
+2. Contents for each column
+
+###### Table Headers
+For each element of columns array the following will be used to display a header for a column:
+* `title` Is the text for the header
+* `width` Is the column width expressed as percentage. The sum for all elements should add up to 100%
+* The tooltip text for the help is sourced from the `description` property for the `source` dataType.
+
+###### Contents for each column
+The columns for each row will be displayed 
 
 ##### footer
 The only element of `footer` is the element array `rows`  
