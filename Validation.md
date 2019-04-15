@@ -18,9 +18,41 @@ min[0]" will only be included if it is not specified in the "validate" attribute
 
 
 ### Conditional validation
+The validation attributes assigned to a field can be dynamically changed based on an expression as per the example below:
 
+```javascript
+    {
+      "dataType": "number",
+      "name": "item1",
+      "validate" : "min[0]",
+      "behaviour": [
+        {
+          "condition": "item2 == '1'",
+          "type": "conditional_validation",
+          "value": {
+            "validate":"required,custom[integer],min[1]",
+            "message":"test message"
+          }
+        }
+      ]
+    }
+```
 
 ### Computed validation
+Parameters included in the validation rules can be computed from an expression as per the example below:
 
+```javascript
+    {
+      "validate": [{
+        "rule":"max",
+        "param": {
+            "type": "computed",
+            "expression": "item1*3"
+          }
+      }],
+      "dataType": "number",
+      "name": "item2"
+    }
+```
 
 ### Warnings
