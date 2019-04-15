@@ -56,3 +56,21 @@ Parameters included in the validation rules can be computed from an expression a
 ```
 
 ### Warnings
+Warnings differ from validations in that they won't prevent the form from being submitted.  Warnings can be configured as per the example below:
+
+```javascript
+    {
+        "dataType": "number",
+        "name": "survivalRate",
+        "validate": "required",
+        "defaultValue":"",
+        "warning":{
+            "numericality": {
+                "greaterThan":0,
+                "message": "Are you sure no plants survived?"
+            }
+        }
+    }
+```
+
+Warnings are currently evaluated using the https://validatejs.org/ library and hence the syntax is very different from validations.   
