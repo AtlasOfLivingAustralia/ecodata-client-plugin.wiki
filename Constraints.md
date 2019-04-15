@@ -7,6 +7,7 @@ The value passed to the constraints can take a few forms.
 [{"id":"1", text:"Item 1"}, {"id":"2", "text":"Item 2"}]
 ```
 3) An object with an attribute named "type".  Valid values for the "type" attribute are "computed" and "pre-populated".
+
 3.1) Computed constraints must take the form: 
 ```javascript 
 {
@@ -25,4 +26,5 @@ The value passed to the constraints can take a few forms.
 }
 ```  
 The expressions in the options attribute are evaluated in order, the first expression to return true supplies the constraints via the "value" attribute.  If all expressions return false the value of the "default" attribute is used.
+
 3.2) Pre-populated constraints follow the same configuration options as the "pre-populate" top level model element.  The mapping must be constructed in a such a way as to return either an array of values as per item 1 or an array of objects as per item 2.  
