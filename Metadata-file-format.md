@@ -382,35 +382,19 @@ Integer. Number of rows to print when printing a blank form.
 Boolean. Enable buttons to edit rows. 
 
 ##### allowRowDelete
-Add controls to delete rows. 
+Boolean. Add controls to delete rows. 
 
 If the form itself is in read only mode this parameter has no effect.
+
+##### disableTableUpload
+Boolean. Hides button at the bottom of the table to load data into a table from a file.
+
+##### userAddedRows
+Boolean. Shows button at the bottom of the table to add rows to the table.
 
 #### Supported model types
 list
 
 #### Example
-```
-{
-  "footer": {
-    "rows": [{
-      "columns": [{
-        "source": "No. of listed tree species:",
-        "type": "literal"
-      }, {
-        "computed": "{\"operation\":\"count\",\"dependents\":{\"source\":\"speciesNameTree\",\"fromList\":\"treeSpeciesRichness\"}}",
-        "noEdit": "true",
-        "source": "numTreeSpecies",
-        "type": "number"
-      }]
-    }]
-  },
-  "columns": [{
-    "source": "speciesNameTree",
-    "title": "Native tree species names",
-    "type": "autocomplete"
-  }],
-  "source": "treeSpeciesRichness",
-  "type": "table"
-}
-```
+TBC
+[http://localhost:8080/ecodata-client-app/preview/index?name=viewTableExample.json](Table View Type Example)
