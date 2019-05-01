@@ -397,4 +397,5 @@ list
 
 #### Example
 TBC
-[http://localhost:8080/ecodata-client-app/preview/index?name=viewTableExample.json](Table View Type Example)
+
+[Table View Type Example](http://localhost:8080/ecodata-client-app/preview/index?name=viewTableExample.json)
