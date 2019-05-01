@@ -343,7 +343,7 @@ list
 
 ### table
 #### Purpose
-`table` is used to display a data `list` of elements in a tabular fashion. Each element of `source` `list` will be displayed in a separate row. What columns get displayed are specified by the `columns` section. A table can optionally display additional rows, that are computed, by using the `rows` parameter. 
+`table` is used to display a data `list` of elements in a tabular fashion. Each element of `source` `list` will be displayed in a separate row. What columns get displayed are specified by the `columns` section. A table can optionally display additional rows, used as summary for example, by using the `footer` parameter. 
 
 Finally a table can display a `footer`.
 
@@ -368,12 +368,14 @@ The columns for each row will be displayed as per the standard format used for e
 
 It is worth nothing that data layout types can't be used as a column element.
 
-##### rows
-This element is used to add summary information at the end of the table.
-It is advisable to use footer instead. (TBC)
-
 ##### footer
-The only element of `footer` is the element array `rows`  
+The only element of `footer` is the element array `rows` 
+###### footer
+####### columns
+Very similar to the top level columns parameter for a table, this is an array of view types.
+The type of each element should not be a layout element.
+
+More often than not each entry in columns will be a literal type or a type that can be computed in order for example to display and store aggregate data.  
 ##### printRows
 Integer. Number of rows to print when printing a blank form.
 ##### editableRows
