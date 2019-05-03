@@ -85,7 +85,7 @@ Any other element type is used to render a data type.
 * [section](#section)
 * [repeat](#repeat)
 * [table](#table)
-* text (text)
+* [text](#text)
 * textarea (text)
 * readOnlyText (text) 
 * selectOne (text)
@@ -399,3 +399,23 @@ list
 TBC
 
 [Table View Type Example](http://localhost:8080/ecodata-client-app/preview/index?name=viewTableExample.json)
+
+### text
+#### Purpose
+Display a text box 
+#### Supported model types
+text. 
+#### Parameters
+##### columns
+It's an array of nested view model elements. 
+
+#### Example
+```
+                {
+                  "width": "100%",
+                  "source": "agencyContact",
+                  "title": "Agency Contact(s)",
+                  "type": "text",
+}
+```
+TBC Create sections for global view type parameters: class, width, title, readonly, source, etc.
