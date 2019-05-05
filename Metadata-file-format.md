@@ -402,20 +402,14 @@ TBC
 
 ### text
 #### Purpose
-Display a text box 
+Display a text box.
+
+This view type has no specific parameters  
 #### Supported model types
 text. 
-#### Parameters
-##### columns
-It's an array of nested view model elements. 
 
 #### Example
-```
-                {
-                  "width": "100%",
-                  "source": "agencyContact",
-                  "title": "Agency Contact(s)",
-                  "type": "text",
-}
-```
+[Test Output Form](https://fieldcapture-test.ala.org.au/preview/index?name=example.json)
+
+
 TBC Create sections for global view type parameters: class, width, title, readonly, source, etc.
