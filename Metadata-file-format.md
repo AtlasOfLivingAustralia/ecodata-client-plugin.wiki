@@ -14,7 +14,7 @@ A slight variation of the read only mode is printmode where the form is rendered
 All models must have the structure as illustrated below:
 ```
 {
-   "name":"model name",
+   "modelName":"model name",
    "title":"optional title",
    "dataModel":[],
    "viewModel":[]
@@ -86,7 +86,7 @@ Any other element type is used to render a data type.
 * [repeat](#repeat)
 * [table](#table)
 * [text](#text)
-* textarea (text)
+* [textarea](#textarea)
 * readOnlyText (text) 
 * selectOne (text)
 * selectManyCombo (text)
@@ -116,6 +116,9 @@ Any other element type is used to render a data type.
 Display text in source element, including html verbatim
 #### Supported model types
 None. This view type does not use any backing data type.
+#### Parameters
+##### mode
+String. If absent or the value is 'edit' the value won't be displayed in read only mode. Thi is designed to allow to display instructional text when filling in forms, such instructions ase not required while viewing forms.
 #### Example
 ```
 {
@@ -130,6 +133,9 @@ Contained `items` for this type will be displayed in a separate row.
 It corresponds with Bootstrap `row-fluid` element.
 #### Supported model types
 None. This view type does not use any backing data type.
+#### Parameters
+##### items
+List of view types to be displayed each in a separate row
 #### Example
 ```
         {
@@ -150,10 +156,13 @@ Contained `items` for this type will be displayed in a separate column.
 To achieve its intended purpose, a col type should be nested within a row type.
 It corresponds with Bootstrap `span-n` element. The actual value for n will be calculated by the parent row divided by the number of siblings (`items`) for this col.
 
-
-
 #### Supported model types
 None. This view type does not use any backing data type.
+
+#### Parameters
+##### items
+List of view types to be displayed each in a separate column
+
 #### Example
 ```
 {
@@ -223,6 +232,13 @@ Depending on whether `boxed` parameter is available and set to true it will chan
 
 #### Supported model types
 None. This view type does not use any backing data type.
+
+#### Parameters
+##### items
+List of view types contained within this section
+#### boxed
+Boolean. Display a border for this section.
+
 #### Example
 
 **Example 1**
@@ -285,6 +301,8 @@ The HTML output for the above example will look like this below:
 ### repeat
 #### Purpose
 `repeat` is used to display a data `list` of elements and when in edit mode it provides controls to add and remove elements.
+#### Supported model types
+list
 #### Parameters
 ##### userAddedRows
 Boolean that controls whether elements can be added/removed to its data model `list`
@@ -295,8 +313,6 @@ Default value  _Remove Section_
 Text to display for remove button, only applicable when `userAddedRows` is set to true and form is in edit mode.
 Default value  _Add_
   
-#### Supported model types
-list
 #### Example
 ```
     {
@@ -346,7 +362,8 @@ list
 `table` is used to display a data `list` of elements in a tabular fashion. Each element of `source` `list` will be displayed in a separate row. What columns get displayed are specified by the `columns` section. A table can optionally display additional rows, used as summary for example, by using the `footer` parameter. 
 
 Finally a table can display a `footer`.
-
+#### Supported model types
+list
 #### Parameters
 ##### columns
 It's an array of nested view model elements. 
@@ -391,10 +408,6 @@ Boolean. Hides button at the bottom of the table to load data into a table from 
 
 ##### userAddedRows
 Boolean. Shows button at the bottom of the table to add rows to the table.
-
-#### Supported model types
-list
-
 #### Example
 TBC
 
@@ -404,9 +417,41 @@ TBC
 #### Purpose
 Display a text box.
 
+#### Supported model types
+text. 
+#### Parameters
+This view type has no specific parameters  
+
+#### Example
+[Test Output Form](https://fieldcapture-test.ala.org.au/preview/index?name=example.json)
+
+### textArea
+#### Purpose
+Display a text area.
+
 This view type has no specific parameters  
 #### Supported model types
 text. 
+#### Parameters
+##### rows
+Integer. Number of rows to display. Applicable only in edit mode.
+##### cols
+Integer. Number of rows to display. Applicable only in edit mode.
+#### Example
+[Textarea View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewTextareaExample.json)
+
+### readonlyText
+#### Purpose
+Display the value of a text data model.
+
+This is useful when displaying computed fields.
+
+The difference between using readonlyText and literal is that the later is only for static text not bound to a data model field.
+
+#### Supported model types
+text. 
+#### Parameters
+This view type has no specific parameters  
 
 #### Example
 [Test Output Form](https://fieldcapture-test.ala.org.au/preview/index?name=example.json)
