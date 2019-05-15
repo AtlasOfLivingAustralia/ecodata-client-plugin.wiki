@@ -83,14 +83,13 @@ Any other element type is used to render a data type.
 * [literal](#literal)
 * [row](#row)
 * [col](#col)
-* template
 * [section](#section)
 * [repeat](#repeat)
 * [table](#table)
 * [text](#text)
 * [textarea](#textarea)
-* readOnlyText (text) 
-* selectOne (text)
+* [readOnlyText](#readOnlyText) 
+* [selectOne](selectOne)
 * selectManyCombo (text)
 * select2 (text)
 * link (text)
@@ -457,7 +456,22 @@ This view type has no specific parameters
 
 #### Example
 **TBC** Example does not show anything, possibly defaultValue need some KO trigger/event to be fired to be shown in the form.
+
+[Readonly View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewReadonlyTextExample.json)
+
+### selectOne
+#### Purpose
+Allows to select a value from a text list.
+
+The source must specify the list of accepted values as part of the constraints parameter.
+
+
+#### Supported model types
+text. 
+#### Parameters
+This view type has no specific parameters  
+
+#### Example
+
 [Test Output Form](https://fieldcapture-test.ala.org.au/preview/index?name=example.json)
-
-
 
