@@ -66,6 +66,8 @@ Each object in the viewModel element above should have the following structure:
 }
 ```
 
+**TODO** Create sections for global view type parameters: class, width, title, readonly, source, etc.
+
 ## View types categories
 An element can be a display element or a view of an item in the dataModel. 
 
@@ -454,7 +456,8 @@ text.
 This view type has no specific parameters  
 
 #### Example
+**TBC** Example does not show anything, possibly defaultValue need some KO trigger/event to be fired to be shown in the form.
 [Test Output Form](https://fieldcapture-test.ala.org.au/preview/index?name=example.json)
 
 
-TBC Create sections for global view type parameters: class, width, title, readonly, source, etc.
+
