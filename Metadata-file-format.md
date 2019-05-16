@@ -473,5 +473,5 @@ This view type has no specific parameters
 
 #### Example
 
-[Test Output Form](https://fieldcapture-test.ala.org.au/preview/index?name=example.json)
+[SelectOne View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewSelectOneExample.json)
 
