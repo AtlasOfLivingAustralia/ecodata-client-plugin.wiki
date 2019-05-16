@@ -39,7 +39,7 @@ Each object in the dataModel element above should have the following structure:
 
 ## Supported data types
 * text 
-* stringList
+* [stringList](stringList)
 * number
 * date
 * time
@@ -52,6 +52,19 @@ Each object in the dataModel element above should have the following structure:
 * feature
 * geoMap
 * photoPoints
+
+### stringList
+#### Purpose
+Stores a list of strings
+#### View types that can use it
+* selectMany
+* select2Many
+* selectManyCombo 
+#### Parameters
+##### constraints
+Optional list that constrain the possible values contained in each entry of the stringList 
+#### Example
+[SelectMany View Type and stringList Data Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewSelectManyDataStringExample.json)
 
 # View types
 Each object in the viewModel element above should have the following structure:
@@ -66,8 +79,6 @@ Each object in the viewModel element above should have the following structure:
 }
 ```
 
-**TODO** Create sections for global view type parameters: class, width, title, readonly, source, etc.
-
 ## View types categories
 An element can be a display element or a view of an item in the dataModel. 
 
@@ -78,7 +89,24 @@ The layout elements are `row`, `col`, `template`, `section`, `repeat`, `table` a
 The literal type element can be used to display fixed text or HTML and is not tied to a source data type.
 
 Any other element type is used to render a data type. 
+## General view type parameters
+Each view parameter is described in the section below with the particulars of its use however they share a common set of configuration defined by parameters. Such common parameters are described here.
+### class 
+String. Used to specify the CSS class to be added to the HTML rendered for a view type.
 
+When using this parameter you must ensure that the classes are defined in the web application hosting the form.
+### width 
+String. This parameter will translate to width HTML attribute, as such it must be used with the sporadically, [class](class would be preferred).
+
+It will be handy usually for the columns view types for a table where more precise control of the column widths is required.
+### title 
+String. The name of the field.
+### readonly 
+Boolean. Whether the field should be readonly when the form is in edit mode. 
+Useful for computed fields.
+### source
+String. Name of the data type bound to this view type.
+In the case of nested view types, like a table, source must be a type that allow nested data types like list. 
 ## Supported view types
 * [literal](#literal)
 * [row](#row)
@@ -464,14 +492,10 @@ This view type has no specific parameters
 Allows to select a value from a text list.
 
 The source must specify the list of accepted values as part of the constraints parameter.
-
-
 #### Supported model types
 text. 
 #### Parameters
 This view type has no specific parameters  
-
 #### Example
-
 [SelectOne View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewSelectOneExample.json)
 
