@@ -21,8 +21,8 @@ All models must have the structure as illustrated below:
 }
 ```
 * The title will be used to render a form title if present.
-* The dataModel element must be an array of objects, each describing a single data item that will be captured by the form.
-* The viewModel element must be an array of objects, each describing how some data will be presented on the generated form. 
+* The dataModel element must be an array of [Data Type](Data-Types)  objects, each describing a single data item that will be captured by the form.
+* The viewModel element must be an array of [View Type](View-Types) objects, each describing how some data will be presented on the generated form. 
 
 # Data types
 
