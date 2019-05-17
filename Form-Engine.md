@@ -4,6 +4,14 @@ The ecodata-client-plugin uses various tag libraries to configure and start the 
 * Model Javascript Tag Library - md
 * Model CSS Tag library - md
 
+
+***
+**Note:** TODO document tag libraries calls that are used to initialise Form engine 
+
+***
+
+
+
 There are Some attributes passed to the different tag libraries that change the behaviour of them. 
 
 # Attributes
@@ -39,7 +47,7 @@ String
 ### Purpose
 This is the actual JSON definition for the form      
 
-#Example 
+# Example 
 
 The example below initialises the view model for a GSP page.
 ```
@@ -57,3 +65,7 @@ The example below initialises the view model for a GSP page.
 </body>
 </html>
 ```
+
+A complete GSP with the whole form engine initialisation can be [found here](https://github.com/AtlasOfLivingAustralia/ecodata-client-plugin/blob/master/grails-app/views/preview/index.gsp)
+
+The live page with example pages can be [accessed here](https://fieldcapture-test.ala.org.au/preview/index) 
