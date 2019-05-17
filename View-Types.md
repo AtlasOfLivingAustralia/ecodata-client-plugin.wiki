@@ -23,7 +23,8 @@ The literal type element can be used to display fixed text or HTML and is not ti
 Any other element type is used to render a data type. 
 
 ## General view type parameters
-Each view parameter is described in the section below with the particulars of its use however they share a common set of configuration defined by parameters. Such common parameters are described here.
+
+Each view type parameter is described in the section [Supported view types](#supported-view-parameters) below with the particulars of its use however parameters that are applicable to every view type are described here and are called general parameters.
 
 * [class](#class)
 * [width](#width)
