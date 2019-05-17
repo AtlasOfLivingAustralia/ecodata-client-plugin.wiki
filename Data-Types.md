@@ -11,7 +11,7 @@ Each object in the dataModel element above should have the following structure:
 }
 ```
 ## General data type parameters
-Each data type parameter is described in the section (Supported data types)[supported-data-types] below with the particulars of its use however parameters that are applicable to every data type are described here and are called general parameters.
+Each data type parameter is described in the section [Supported data types](supported-data-types) below with the particulars of its use however parameters that are applicable to every data type are described here and are called general parameters.
 
 * [class](class)
 * [width](width)
