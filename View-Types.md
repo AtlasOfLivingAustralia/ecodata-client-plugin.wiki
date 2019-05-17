@@ -409,7 +409,7 @@ Integer. Number of rows to display. Applicable only in edit mode.
 ##### cols
 Integer. Number of rows to display. Applicable only in edit mode.
 #### Example
-[Textarea View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewTextareaExample.json)
+[Textarea View Type Example](https://fieldcapture-test.ala.org.au/preview/index?name=viewTextareaExample.json)
 
 ### readonlyText
 #### Purpose
@@ -427,7 +427,7 @@ This view type has no specific parameters
 #### Example
 **TBC** Example does not show anything, possibly defaultValue need some KO trigger/event to be fired to be shown in the form.
 
-[Readonly View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewReadonlyTextExample.json)
+[Readonly View Type Example](https://fieldcapture-test.ala.org.au/preview/index?name=viewReadonlyTextExample.json)
 
 ### selectOne
 #### Purpose
@@ -439,5 +439,5 @@ text.
 #### Parameters
 This view type has no specific parameters  
 #### Example
-[SelectOne View Type Example](http://localhost:8080/ecodata-client-plugin/?name=viewSelectOneExample.json)
+[SelectOne View Type Example](https://fieldcapture-test.ala.org.au/preview/index?name=viewSelectOneExample.json)
 
