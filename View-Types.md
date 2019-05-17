@@ -382,7 +382,7 @@ Boolean. Shows button at the bottom of the table to add rows to the table.
 #### Example
 TBC
 
-[Table View Type Example](http://localhost:8080/ecodata-client-app/preview/index?name=viewTableExample.json)
+[Table View Type Example](https://fieldcapture-test.ala.org.au/preview/index?name=viewTableExample.json)
 
 ### text
 #### Purpose
