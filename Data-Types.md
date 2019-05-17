@@ -489,4 +489,4 @@ text.
 #### Parameters
 This view type has no specific parameters  
 #### Example
-[SelectOne View Type Example](https://fieldcapture-test.ala.org.au/preview/index?name=viewSelectManyDataStringExample.json)
+[SelectOne View Type Example](https://fieldcapture-test.ala.org.au/preview/index?name=viewSelectManyDataStringListExample.json)
