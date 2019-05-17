@@ -18,7 +18,7 @@ Each data type parameter is described in the section [Supported data types](#sup
 * validate
 
 ### name 
-String. The field name. It is used as the value for [source](View-type#source) in a view type.
+String. The field name. It is used as the value for [source](View-types#source) in a view type.
 It must be unique in the JSON dataModel section.
 
 ## Supported data types
