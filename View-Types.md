@@ -25,11 +25,11 @@ Any other element type is used to render a data type.
 ## General view type parameters
 Each view parameter is described in the section below with the particulars of its use however they share a common set of configuration defined by parameters. Such common parameters are described here.
 
-* [class](class)
-* [width](width)
-* [title](title)
-* [readonly](readonly)
-* [source](source)
+* [class](#class)
+* [width](#width)
+* [title](#title)
+* [readonly](#readonly)
+* [source](#source)
 * title
 
 ### class 
@@ -37,7 +37,7 @@ String. Used to specify the CSS class to be added to the HTML rendered for a vie
 
 When using this parameter you must ensure that the classes are defined in the web application hosting the form.
 ### width 
-String. This parameter will translate to width HTML attribute, as such it must be used with the sporadically, [class](class would be preferred).
+String. This parameter will translate to width HTML attribute, as such it must be used with the sporadically, [class](#class) would be preferred).
 
 It will be handy usually for the columns view types for a table where more precise control of the column widths is required.
 ### title 
