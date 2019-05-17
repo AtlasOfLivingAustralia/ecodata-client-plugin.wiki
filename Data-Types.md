@@ -13,16 +13,13 @@ Each object in the dataModel element above should have the following structure:
 ## General data type parameters
 Each data type parameter is described in the section [Supported data types](#supported-data-types) below with the particulars of its use however parameters that are applicable to every data type are described here and are called general parameters.
 
-* [class](#class)
-* [width](#width)
-* [title](#title)
-* [readonly](#readonly)
-* [source](#source)
-* title
+* [name](#name)
+* computed
+* validate
 
-### class 
-String. Used to specify the CSS class to be added to the HTML rendered for a view type.
-
+### name 
+String. The field name. It is used as the value for [source](View-type#source) in a view type.
+It must be unique in the JSON dataModel section.
 
 ## Supported data types
 * text 
