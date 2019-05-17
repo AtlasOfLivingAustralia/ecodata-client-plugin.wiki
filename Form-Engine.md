@@ -1,10 +1,12 @@
 The ecodata-client-plugin uses various tag libraries to configure and start the form engine that enables the use of JSON form definitions.
 
+* Model Tag Library - md
+* Model Javascript Tag Library - md
+* Model CSS Tag library - md
+
 There are Some attributes passed to the different tag libraries that change the behaviour of them. 
 
-There are a few attributes that are very specific to certain view or model types, those attributes are documented in the relevant type. All other attributes are nominated global and are documented below.
-
-# Global Attributes
+# Attributes
 * [printable](#printable)
 * [edit](#edit)
 * [model](#model)
@@ -36,3 +38,22 @@ This attribute has no effect if [printable](#printable) is not false.
 String
 ### Purpose
 This is the actual JSON definition for the form      
+
+#Example 
+
+The example below initialises the view model for a GSP page.
+```
+<%@ page contentType="text/html;charset=UTF-8" %>
+<html>
+<head>
+    <md:modelStyles model="${model}" edit="true"/>
+</head>
+<body>
+<div class="container-fluid validationEngineContainer">
+        <div class="span10 example">
+            <h3>${model.title ?: model.modelName}</h3>
+            <md:modelView model="${model}" edit="true" printable="${false}"/>
+        </div>
+</body>
+</html>
+```
