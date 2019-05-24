@@ -32,7 +32,7 @@ e.g.
     "dataType":"number",
     "name":"example",
     "computed":{
-        "expression":"sum(listData, 'value1+value2')"
+        "expression":"sum(listData, \"value1+value2\")"
     }
 }
 ```
