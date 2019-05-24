@@ -36,3 +36,5 @@ e.g.
     }
 }
 ```
+
+*nb* when using string literals in expressions, use double quotes not single quotes.
