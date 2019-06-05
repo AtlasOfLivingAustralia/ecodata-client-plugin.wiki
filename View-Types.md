@@ -32,6 +32,7 @@ Each view type parameter is described in the section [Supported view types](#sup
 * [readonly](#readonly)
 * [source](#source)
 * title
+* displayOptions (#displayOptions)
 
 ### class 
 String. Used to specify the CSS class to be added to the HTML rendered for a view type.
@@ -49,6 +50,9 @@ Useful for computed fields.
 ### source
 String. Name of the data type bound to this view type.
 In the case of nested view types, like a table, source must be a type that allow nested data types like list. 
+### displayOptions
+Object. Contains custom configuration specific to the view type.
+
 ## Supported view types
 * [literal](#literal)
 * [row](#row)
