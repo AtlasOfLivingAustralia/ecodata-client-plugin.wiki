@@ -32,7 +32,7 @@ Each view type parameter is described in the section [Supported view types](#sup
 * [readonly](#readonly)
 * [source](#source)
 * title
-* displayOptions (#displayOptions)
+* [displayOptions] (#displayOptions)
 
 ### class 
 String. Used to specify the CSS class to be added to the HTML rendered for a view type.
