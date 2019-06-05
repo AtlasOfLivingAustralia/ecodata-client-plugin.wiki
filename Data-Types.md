@@ -8,6 +8,7 @@ Each object in the dataModel element above should have the following structure:
     "constraints": <array or computed expression>
     "computed": <computed expression object>
     "validate": <list of validation strings>
+    "units": <optional field to specify the units numerical values are recorded in, if applicable>
 }
 ```
 ## General data type parameters
@@ -16,6 +17,7 @@ Each data type parameter is described in the section [Supported data types](#sup
 * [name](#name)
 * computed
 * validate
+* units
 
 ### name 
 String. The field name. It is used as the value for [source](View-types#source) in a view type.
