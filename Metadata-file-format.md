@@ -16,10 +16,13 @@ All models must have the structure as illustrated below:
 {
    "modelName":"model name",
    "title":"optional title",
+   "record":true, 
    "dataModel":[],
    "viewModel":[]
 }
 ```
+* Record (optional) - Enabling this attribute will generate species records.
+* excludeAbsenceRecord (optional) - Default is set to false, if set to true will exclude record creation for absence record when individualCount = 0 or null
 * The title will be used to render a form title if present.
 * The dataModel element must be an array of [Data Type](Data-Types)  objects, each describing a single data item that will be captured by the form.
 * The viewModel element must be an array of [View Type](View-Types) objects, each describing how some data will be presented on the generated form. 
