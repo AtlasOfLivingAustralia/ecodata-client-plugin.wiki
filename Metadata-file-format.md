@@ -17,7 +17,7 @@ All models must have the structure as illustrated below:
    "modelName":"model name",
    "title":"optional title",
    "record":true, 
-   "excludeAbsenceRecord": false
+   "excludeAbsenceRecord": false,
    "dataModel":[],
    "viewModel":[]
 }
