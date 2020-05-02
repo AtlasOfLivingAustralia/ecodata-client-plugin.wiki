@@ -9,6 +9,7 @@ Each object in the dataModel element above should have the following structure:
     "computed": <computed expression object>
     "validate": <list of validation strings>
     "units": <optional field to specify the units numerical values are recorded in, if applicable>
+    "decimalPlaces": <optional field to specify the number of supported decimal places for number data types.  Default value is 2>
 }
 ```
 ## General data type parameters
