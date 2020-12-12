@@ -36,6 +36,8 @@ The expressions in the options attribute are evaluated in order, the first expre
       "source": {
         "context-path": "owner.custom.dataSets"
       }
-   }
+   },
+   "textProperty": "name",
+   "valueProperty": "dataSetId"
 }
 ``` 
