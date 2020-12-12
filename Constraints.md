@@ -21,7 +21,8 @@ If your name/value pairs do not use the attributes "id" and "text" (for example 
   "valueProperty":"value"
 }
 ```
-3) An object with an attribute named "type".  Valid values for the "type" attribute are "computed" and "pre-populated".
+3) An object with an attribute named "type".  Valid values for the "type" attribute are "computed", "pre-populated", and "literal".
+Note: "computed" and "pre-populated" constraints are potentially vulnerable to the declaration dependency issue for computed variables and behaviours as well as a load sequence problem.  When re-populating a saved form, the saved value of the field must be available to be selected from the available constraints or it will be overwritten with undefined by the knockout binding.  To resolve this, either the declaration order needs to be taken into account, or the superset of constraints can be supplied in the "defaults" attribute.  The field can use the "enable" behaviour to require a selection from its dependencies so the defaults are not viewable by the user.
 
 3.1) Computed constraints must take the form: 
 ```javascript 
