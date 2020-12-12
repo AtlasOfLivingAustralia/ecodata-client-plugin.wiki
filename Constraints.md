@@ -4,7 +4,22 @@ The value passed to the constraints can take a few forms.
 1) An array of values.  e.g. ["1", "2", "3"]
 2) An array of name/value pairs:
 ```js 
-[{"id":"1", text:"Item 1"}, {"id":"2", "text":"Item 2"}]
+[
+  {"id":"1", text:"Item 1"}, 
+  {"id":"2", "text":"Item 2"}
+]
+```
+If your name/value pairs do not use the attributes "id" and "text" (for example because they are pre-populated (see item 3.2)), you can specify the attribute names using the "textProperty" and "valueProperty" attributes:
+```js 
+{  
+  "type":"literal",
+  "literal": [
+    {"value":"1", "label":"Item 1"}, 
+    {"value":"2", "label":"Item 2"}
+  ],
+  "textProperty":"label",
+  "valueProperty":"value"
+}
 ```
 3) An object with an attribute named "type".  Valid values for the "type" attribute are "computed" and "pre-populated".
 
