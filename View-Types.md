@@ -84,6 +84,7 @@ Object. Contains custom configuration specific to the view type.
 * time (date)
 * geoMap (geoMap)
 * feature (feature)
+* boolean (boolean)
 
 
 ### literal
